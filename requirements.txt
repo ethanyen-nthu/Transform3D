@@ -1,0 +1,7 @@
+# Needed by the styling step and the smoke test.
+# The full converter also needs Stable Fast 3D's own environment (torch, open_clip, rembg ...):
+# run transform3d/fast3d.py with SF3D's Python, see README.md.
+numpy>=1.26,<2
+scipy
+trimesh>=4.4
+pillow

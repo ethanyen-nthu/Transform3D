@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# converter output next to your own pictures
+*_3d.glb
+*_toon.glb
+# never commit tokens or keys
+.env
+*.token
