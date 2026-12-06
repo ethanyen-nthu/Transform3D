@@ -26,6 +26,26 @@ then make it usable, automatically and the same way for every kind of item:
 
 Nothing is tuned to one picture and nothing is hand-modelled.
 
+## Stable Fast 3D alone vs Transform3D
+
+![The same cup picture: Stable Fast 3D's own output next to Transform3D's result](examples/images/cup_sf3d_vs_transform3d.png)
+
+*One picture, two results. Middle: the model Stable Fast 3D makes by itself, shown with lighting. Right: the
+Transform3D result, which is unlit. The cup is the hardest example here: in the angled view its side still
+shows stretched swirls.*
+
+| | Stable Fast 3D alone | Transform3D |
+|---|---|---|
+| Shape | Its own depth guess, often puffy, for every kind of item | Recognises the item type and sets a thickness that suits it |
+| Colours | Its own texture, which comes out soft and blurry | Your original picture painted on, so detail stays sharp |
+| Sides | Whatever the AI guesses | Designed from the item's outline at true scale |
+| Look | Shiny, metallic-looking material | Matte, flat colour with a dark outline |
+| Speed | Its standard script loads the AI on every run | Loads the AI once and keeps it for the next pictures |
+
+Stable Fast 3D alone does two things better. It makes a realistic material that reacts to light, and it guesses
+the back itself, while Transform3D copies the front onto the back. If you want its raw depth, add `asis` after
+the picture.
+
 ## Quick start
 
 Transform3D needs SF3D and its Python environment, because it reuses the AI that SF3D already loads.
